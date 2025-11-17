@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tms-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tms-frontend
+  template:
+    metadata:
+      labels:
+        app: tms-frontend
+    spec:
+      containers:
+      - name: tms-frontend
+        image: yourdockerid/tms-frontend:latest
+        ports:
+        - containerPort: 80
